@@ -1,0 +1,26 @@
+#!/bin/sh
+# Impide hacer un commit si la comprobación de seguridad o la de los cuadernos falla.
+# Para activarlo (una sola vez, desde la raíz del repositorio):
+#   git config core.hooksPath .githooks
+#   chmod +x .githooks/pre-commit
+
+sh scripts/comprobar_seguridad.sh || {
+  echo "Commit cancelado: hay problemas que corregir (ver arriba)." >&2
+  exit 1
+}
+
+# Python es opcional: se usa solo si está instalado y funciona (en Windows, "python" puede ser un acceso
+# directo a la tienda de Microsoft que no ejecuta nada).
+PY=""
+for candidato in python3 python; do
+  if command -v "$candidato" >/dev/null 2>&1 && "$candidato" -c "import sys" >/dev/null 2>&1; then
+    PY=$candidato
+    break
+  fi
+done
+if [ -n "$PY" ]; then
+  "$PY" scripts/comprobar_cuadernos.py || {
+    echo "Commit cancelado: los cuadernos se limpian con 'python scripts/ejecutar_cuadernos.py --limpiar'." >&2
+    exit 1
+  }
+fi

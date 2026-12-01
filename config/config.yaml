@@ -1,0 +1,40 @@
+# Decisiones metodológicas del proyecto, todas a la vista.
+# Los cuadernos y el paquete leen estos valores; cambiarlos aquí cambia el análisis completo.
+
+periodo:
+  inicio_estudio: "2023-11-27"   # primer día de la ventana del análisis principal (cuaderno 01)
+  fin_estudio: "2025-11-27"      # último día de la ventana del análisis principal
+  fin_datos: "2026-11-30"        # último día descargado (año posterior, cuadernos 03 y 04)
+
+datos:
+  archivo: data/precios.csv.gz   # copia local de los precios; NO se sube al repositorio
+  referencia_mercado: SPY        # se usa como referencia en los cuadernos 02 y 04; no se clasifica
+  cobertura_minima: 0.9          # proporción mínima de sesiones con precio para incluir un activo
+
+perfiles:                        # cuaderno 01: KMeans++ y DBSCAN sobre los ocho estadísticos
+  k: 5
+  k_min: 2
+  k_max: 15
+  semilla: 42
+  n_init: 10                     # inicializaciones de KMeans (con una sola, el resultado depende del orden de los activos)
+  dbscan_eps: 1.5
+  dbscan_min_samples: 5
+  eps_probados: [0.8, 1.0, 1.2, 1.5, 2.0, 3.0]
+
+dependencia:                     # cuaderno 02: correlación y caídas conjuntas
+  cuantil_cola: 0.10             # una "caída" es un día en el peor 10 % de cada activo
+  grupos: 10                     # grupos del clustering jerárquico
+  enlace: ward
+
+rodante:                         # cuaderno 03: ventanas rodantes mensuales
+  anios_ventana: 2               # cada mes se usan los dos años anteriores, como en el estudio
+  primer_mes: "2025-11"          # primer fin de mes (cierre del periodo de estudio)
+
+carteras:                        # cuaderno 04: Hierarchical Risk Parity fuera de muestra
+  carteras_al_azar: 500          # carteras con pesos al azar que sirven de referencia
+  semilla: 0
+  robustez_anios_ventana: 1      # comprobación con una ventana de un año...
+  robustez_primer_mes: "2024-11" # ...y 24 meses fuera de muestra
+
+figuras:
+  carpeta: docs/figuras

@@ -1,0 +1,52 @@
+# --- Datos de mercado: nunca se publican (condiciones de uso de Yahoo Finance) ---
+data/*
+!data/README.md
+*.csv
+!config/universo.csv
+*.gz
+*.zip
+*.7z
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.db
+*.sqlite
+
+# --- Documentos y hojas de cálculo (guardan autor, usuario y rutas) ---
+*.xlsx
+*.xlsm
+*.xls
+*.ods
+*.docx
+*.doc
+*.pdf
+
+# --- Claves y datos personales ---
+.env
+.env.*
+*.pem
+*.key
+.netrc
+credentials*.json
+.patrones_privados
+
+# --- Python y Jupyter ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# --- Sistema y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

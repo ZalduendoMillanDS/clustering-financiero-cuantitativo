@@ -1,0 +1,17 @@
+# Actualizaciones automáticas.
+# - Acciones de GitHub: una propuesta al mes con las versiones nuevas.
+# - Librerías de Python: están fijadas para que los cuadernos den siempre los mismos resultados, así que
+#   no se proponen actualizaciones de versión (límite 0). Las de seguridad siguen llegando si las alertas
+#   y las actualizaciones de seguridad de Dependabot están activadas en la configuración del repositorio.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
